@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026 Yiyu Zhou <yiyu@yiyuzhou.io>
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+[package]
+name = "ise-aup"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Accepts the AUP of Cisco ISE hotspot captive portals"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/yzhou216/ise-aup"
+keywords = ["captive-portal", "cisco-ise", "daemon", "wifi"]
+categories = ["command-line-utilities", "network-programming"]
+include = ["/LICENSES", "/README.md", "/launchd", "/src", "/systemd"]
+publish = false
+
+[dependencies]
+anyhow = "1.0"
+clap = { version = "4.6", features = ["derive"] }
+netwatcher = "0.8"
+regex = "1.13"
+reqwest = { version = "0.13", default-features = false, features = [
+  "blocking",
+  "cookies",
+  "form",
+  "rustls-no-provider",
+] }
+rustls = { version = "0.23", default-features = false, features = [
+  "ring",
+  "std",
+  "tls12",
+] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+panic = "abort"
+strip = true
