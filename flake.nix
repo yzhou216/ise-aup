@@ -30,6 +30,10 @@
         default = ise-aup;
         ise-aup = flake-parts.lib.importApply ./nix/nixos-module.nix { inherit (inputs) self; };
       };
+      flake.darwinModules = rec {
+        default = ise-aup;
+        ise-aup = flake-parts.lib.importApply ./nix/darwin-module.nix { inherit (inputs) self; };
+      };
       perSystem =
         {
           config,

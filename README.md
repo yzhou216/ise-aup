@@ -70,6 +70,13 @@ Add the flake as an input and enable the module:
 }
 ```
 
+### nix-darwin
+
+Add the same input, and import `ise-aup.darwinModules.default` into the
+Darwin system with `services.ise-aup.enable = true`.  The module runs
+`ise-aup` as a launchd agent of `system.primaryUser`, which logs to
+`/tmp/ise-aup.log`.
+
 ### Other GNU/Linux systems
 
 ```sh
